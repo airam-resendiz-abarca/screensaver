@@ -39,7 +39,8 @@ const char* getPythonScriptPath(const std::string& scriptName) {
 
 // Hilo para multimedia vía D-Bus (MPRIS)
 void escucharMultimedia() {
-    const char* cmd = getPythonScriptPath("dbus-test.py");
+    std::string cmdStr = std::string("python3 -u ") + getPythonScriptPath("main.py");
+    const char* cmd = cmdStr.c_str();
 
 
     cout << "[*] Ejecutando script Python para multimedia: " << cmd << endl;
@@ -98,6 +99,7 @@ int main() {
 
 
     multimedia = thread(escucharMultimedia);
+    std::this_thread::sleep_for(std::chrono::seconds(1)); // Espera un segundo para asegurar que el hilo de multimedia inicie primero
     teclas = thread(escucharEventos);
 
     //

@@ -2,17 +2,19 @@
 set -e  # detiene el script si hay un error
 
 # Variables
+
 BUILD_DIR="build"
 BIN_DIR="bin"
-PY_FILE="../multimedias/dbus-test.py"  # ajusta el nombre
-PY_DEST="$BIN_DIR/dbus-test.py"
+PY_FILE="main.py" # ajusta el nombre
+PY_PATH="../multimedias/$PY_FILE" 
+PY_DEST="$BIN_DIR/$PY_FILE"
 
 # 1️⃣ Crear carpeta build si no existe
 mkdir -p "$BUILD_DIR"
 cd "$BUILD_DIR"
 
 echo -e "\n_______________________________________"
-ls -1
+ls $BIN_DIR -1
 echo -e "\n_______________________________________"
 
 # 2️⃣ Generar Makefile con CMake
@@ -25,6 +27,7 @@ make
 mkdir -p "$BIN_DIR"
 
 # 5️⃣ Copiar el script .py a la carpeta de binarios
-cp "$PY_FILE" "$PY_DEST"
+
+cp "$PY_PATH" "$PY_DEST"
 
 echo "✅ Compilación terminada y $PY_FILE copiado a $BIN_DIR"
