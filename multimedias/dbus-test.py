@@ -26,9 +26,6 @@ def on_properties_changed(interface, changed, invalidated):
     
     open("log.txt", "a").write(str(changed) + "\n")
 
-# Conectarse a la sesión DBus
-session_bus_address = os.environ.get("DBUS_SESSION_BUS_ADDRESS")
-print(f"Usando DBUS_SESSION_BUS_ADDRESS: {session_bus_address}",flush=True)
 bus = dbus.SessionBus()
 # Buscar todos los reproductores MPRIS activos
 for service in bus.list_names():

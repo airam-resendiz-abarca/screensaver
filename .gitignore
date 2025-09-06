@@ -1,0 +1,21 @@
+# Archivos y carpetas generados por CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Ejecutables (en Linux no tienen extensión, pero normalmente se generan en el build/)
+# Ignorar todo lo dentro de "build", excepto los CMakeLists.txt
+build/
+!build/**/CMakeLists.txt
+
+# Archivos de log
+log.txt
+*.log
+
+# Binarios y objetos intermedios
+*.o
+*.obj
+*.so
+*.a
+*.out
